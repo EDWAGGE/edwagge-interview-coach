@@ -1,5 +1,7 @@
 # Edwagge: practise your job interview out loud
 
+![Edwagge sign-in screen](docs/app-screenshot.png)
+
 **Live app:** https://edwagge-studio.edwagge-studio.workers.dev
 
 Edwagge helps people prepare for job interviews. You upload your CV, then either ask the questions yourself and hear answers written from your own background, or let the app interview you and give feedback afterwards.
