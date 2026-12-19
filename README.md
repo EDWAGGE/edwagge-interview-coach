@@ -37,4 +37,4 @@ Edwagge helps people prepare for job interviews. You upload your CV, then either
 
 A working version used by testers. Still being improved: spoken interview timing, and sign-in with Google.
 
-Built by Akorede Ayomide, with AI help.
+Built by Akorede Ayomide.
