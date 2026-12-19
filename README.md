@@ -11,6 +11,13 @@ Edwagge helps people prepare for job interviews. You upload your CV, then either
 - **Interview:** a spoken conversation with an AI interviewer. It listens while you talk, remembers what was said, and gives you feedback at the end.
 - **Saved:** every answer and interview is kept so you can review it later.
 
+## The hard problems
+
+- **Hearing a candidate in real time.** The app decides when someone has stopped speaking, by listening to the sound level rather than waiting for a fixed silence. It is tuned to catch whispers, and it ignores the interviewer's voice so it does not hear itself.
+- **Keeping the conversation coherent.** Every answer is built from the CV, the "About you" notes and everything said so far, so follow-up questions still make sense.
+- **Keeping answers private.** The AI keys stay on the server. Each user's CV and answers are only visible to that user.
+- **Keeping it free to run.** Daily limits per user stop one person using up the shared AI budget.
+
 ## How it is built
 
 - **Front end:** plain HTML, CSS and JavaScript, with no build step.
