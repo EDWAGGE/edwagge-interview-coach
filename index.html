@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edwagge: practise for your interview</title>
+<meta name="description" content="Upload your CV, talk through your experience, then speak interview questions and study answers built from your own background.">
+<link rel="preconnect" href="https://api.groq.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ic2_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b5542'/%3E%3Cpath d='M9 14v4M14 10v12M19 13v6M24 8v16' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- Covers the page until we know whether to show sign-up or the app -->
+<div id="splash" class="splash"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9 6v12M13 9v6M17 4v16"/></svg></span></div>
+
+<!-- WELCOME PAGE -->
+<div id="landing" class="landing" hidden>
+  <div class="band">
+    <header class="lnav">
+      <span class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9 6v12M13 9v6M17 4v16"/></svg></span>Edwagge</span>
+      <nav class="llinks" aria-label="Welcome page"><a href="#features" data-l="features">How it works</a><a href="#pricing" data-l="pricing">Pricing</a><a href="#faq" data-l="faq">Questions</a><button class="btn" id="lSignIn">Sign in</button><button class="btn" id="lTry">Sign up</button></nav>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Practise your interview out loud.</h1>
+        <p>Say a question, give your own answer, then compare it with one written from your CV.</p>
+        <div class="cta"><button class="btn big" id="lTry2">Get started</button><button class="link" id="lHow">See how it works</button></div>
+      </div>
+      <div class="demo">
+        <p class="demo-note">An example, with a made-up CV</p>
+        <p class="demo-q">Tell me about a time you worked under pressure.</p>
+        <div id="demoCover"><b>Your turn</b><p>Say your answer out loud. Then compare.</p><button class="btn primary" id="demoShow">Show the answer</button></div>
+        <div id="demoAnswer" hidden>
+          <p>“When I was a <mark>survey officer</mark>, our <mark>deadline moved</mark> with <mark>1,200 household forms</mark> to check. I started with a plan. I <mark>sorted the forms by area</mark>, then <mark>checked them all in five days</mark>.”</p>
+          <p class="demo-note">The underlined parts come from this line on the CV: “Survey officer. When a deadline moved, sorted 1,200 household forms by area and checked them all in five days.”</p>
+          <button class="link" id="demoHide">Hide it and try again</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="lwrap">
+    <section class="lsec" id="features">
+      <h2>How it works</h2>
+      <ol class="how">
+        <li><h3>Add your CV</h3><p>Upload it once, then tell the app anything your CV leaves out. You can type or speak.</p></li>
+        <li><h3>Answer out loud</h3><p>Pick a question or say your own. You can keep the model answer hidden until you have had your turn.</p></li>
+        <li><h3>Compare and improve</h3><p>Make the answer shorter, simpler or more detailed. Pin the good ones to study later.</p></li>
+      </ol>
+    </section>
+    <section class="lsec split">
+      <h2>Good to know</h2>
+      <dl class="facts">
+        <div><dt>It works from your real experience</dt><dd>The AI is told to use only your CV and what you tell it, and never to invent things about you. Read each answer before you rely on it.</dd></div>
+        <div><dt>It fits your field</dt><dd>Health, law, engineering, teaching, sales and more. You choose how formal, short or detailed the answers are.</dd></div>
+        <div><dt>You know where your CV goes</dt><dd class="privCard">Your CV and answers are saved only in this browser, on this device. They are sent to Groq, the AI service, just to write your answers.</dd></div>
+      </dl>
+    </section>
+    <section class="lsec split" id="pricing"><h2>Pricing</h2><div class="plans" id="landPlans"></div></section>
+    <section class="lsec split" id="faq"><h2>Questions</h2>
+      <div class="faq">
+        <details class="localOnly"><summary>What do I need to start?</summary><p>A free key (a private code) from Groq, the AI service behind the app. It needs no bank card, and the app shows you where to get it. To look around first, use the sample answers.</p></details>
+        <details><summary>Is my CV private?</summary><p class="privFaq">It is saved only in this browser, on this device, so clearing your browser data deletes it. It is sent to the AI service (Groq) to write your answers.</p></details>
+        <details><summary>Can I use it during a real interview?</summary><p>No. It is made for preparation, so please practise with it beforehand.</p></details>
+        <details><summary>What happens when I reach the daily limit?</summary><p>You can still read and study everything you saved. Limits reset the next day.</p></details>
+        <details><summary>When can I pay for Pro?</summary><p>Paid plans open soon, with payment through Paystack. Until then everyone uses Free.</p></details>
+      </div>
+    </section>
+    <footer class="lfoot">Edwagge. For preparation only.</footer>
+  </div>
+</div>
+
+<!-- SIGN-IN / SIGN-UP -->
+<div id="auth" class="auth" hidden>
+  <form id="authForm" class="auth-card" novalidate>
+    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9 6v12M13 9v6M17 4v16"/></svg></span>
+    <h1 id="authTitle">Create your account</h1>
+    <p id="authSub" class="authsub"></p>
+    <p id="authNote" class="note" hidden></p>
+    <div id="authFields">
+      <div id="googleBox"><button type="button" class="btn google" id="googleBtn"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.1-.9 6.8-2.5l-3.4-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.8v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.3 13.7a6 6 0 0 1 0-3.4V7.6H2.8a10 10 0 0 0 0 8.8z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 2.8 7.6l3.5 2.7C7.1 7.8 9.4 6 12 6z"/></svg>Continue with Google</button><div id="googleNew" class="gnew" hidden></div></div>
+      <div class="or" id="orRow"><span>or</span></div>
+      <label class="fl">Email<input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+      <div class="fl" id="pwWrap"><label for="authPw">Password</label><span class="pwbox"><input id="authPw" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="pwShow">Show</button></span></div>
+      <p id="authErr" class="status bad" role="alert"></p>
+      <button class="btn primary full" id="authGo" type="submit">Sign in</button>
+      <button type="button" class="quiet" id="forgot">Forgot your password?</button>
+      <button type="button" class="quiet" id="authBack" hidden>Back to sign in</button>
+      <button type="button" class="quiet" id="authSkip">Carry on without an account</button>
+    </div>
+    <div id="authSent" hidden>
+      <p class="authsub">We sent a link to <b id="sentTo"></b>. Open it to finish.</p>
+      <p id="sentErr" class="status" role="status"></p>
+      <button type="button" class="btn full" id="sentAgain">Send again</button>
+      <button type="button" class="quiet" id="sentBack">Use another email</button>
+      <button type="button" class="quiet" id="sentIn">I already have an account</button>
+    </div>
+    <div id="seg"><button type="button" class="quiet" id="segIn">Already have an account? <b>Sign in</b></button><button type="button" class="quiet" id="segUp">New here? <b>Create an account</b></button></div>
+    <button type="button" class="guest" id="guestGo" hidden><span>Try it as a guest<small>No email needed</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="authfine" id="authFine">For adults 18 and over. <button type="button" id="authHow">How it works and privacy</button></p>
+  </form>
+</div>
+
+<div id="app" class="shell">
+  <header class="top">
+    <span class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9 6v12M13 9v6M17 4v16"/></svg></span>Edwagge</span>
+    <nav class="nav" aria-label="Main"><button data-tab="setup" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></button><button data-tab="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span>Experience</span></button><button data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Practise</span></button><button data-tab="interview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>Interview</span></button><button data-tab="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>Saved</span></button></nav>
+    <div class="more">
+      <button class="ibtn" id="moreBtn" aria-label="More" title="More" aria-expanded="false" aria-controls="moreMenu"><span id="meLetter" class="me" hidden></span><svg id="moreDots" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+      <div class="menu" id="moreMenu" hidden><div id="chip" class="chip-user"></div><button id="menuSign" hidden>Sign in</button><button data-tab="account">Account</button><button data-tab="plans">Plans</button><button class="theme-btn">Dark mode</button><button id="menuOut" hidden>Sign out</button></div>
+    </div>
+  </header>
+  <div class="content">
+    <main class="page">
+<div id="bring" class="bring" hidden><p><b>There is work saved in this browser from before you signed in.</b> Move the CV, notes and answers into your account? If they are not yours, remove them.</p><div class="row wrapRow"><button class="btn primary" id="bringYes">Move them to my account</button><button class="btn" id="bringNo">Remove them</button></div></div>
+
+<!-- SETUP -->
+<section id="tab-setup" class="tab">
+  <div class="phead"><div><h1 id="setupTitle">Profile</h1><p>Your answers are built from this.</p></div></div>
+  <nav class="steps" id="progress" aria-label="Setup steps"></nav>
+  <div class="steppane">
+    <div class="card" id="keyCard">
+      <h2>Connect the free AI</h2>
+      <p class="sub">Groq is the service that hears you and writes your answers. It is free and needs no bank card. Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, make a key (a private code that starts with gsk_), then copy it and paste it here. No key yet? Use the sample data to look around. Its answers are made up.</p>
+      <label class="fl">Your Groq key<input id="key" type="password" autocomplete="off" placeholder="gsk_…"></label>
+      <details><summary>Advanced</summary>
+        <label class="fl">Answer model<input id="chatModel" value="openai/gpt-oss-120b"></label>
+        <p class="hint">Names change over time. If the first model is unavailable the app automatically falls back to openai/gpt-oss-20b. If a call fails with "model not found", check the current names in the Groq console.</p>
+      </details>
+      <div class="row"><button class="btn primary" id="saveKey">Save and test</button><button class="btn" id="trySample">Try it with sample data</button><span id="keyStatus" class="status"></span></div>
+      <div class="stepnav"><button class="btn" data-step="cv">Next: Your CV →</button></div>
+    </div>
+
+    <div class="card" id="cvCard" hidden>
+      <h2>Your CV</h2>
+      <label class="fl">Role you are preparing for<input id="role" placeholder="e.g. English Language Expert"></label>
+      <label class="fl">Your field<select id="field" style="width:100%"><option value="">Choose a field…</option><option>Health and medicine</option><option>Public and environmental health</option><option>Software and data</option><option>Engineering and technical trades</option><option>Business, finance and accounting</option><option>Law and policy</option><option>Education, languages and writing</option><option>Science and research</option><option>Marketing, media and creative</option><option>Sales and customer service</option><option>Operations, logistics and project management</option><option>Other (type it in the role box)</option></select></label>
+      <div class="filebox" id="cvBox">
+        <span class="fileico" id="cvIco">↑</span>
+        <span class="filetxt"><b id="cvName">No CV added yet</b><small id="cvNote">PDF or .txt file</small></span>
+        <label class="btn file" id="cvPick"><span id="cvPickText">Upload CV</span><input id="cvfile" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" hidden></label>
+        <button class="btn ghost" id="cvRemove" hidden>Remove</button>
+      </div>
+      <button type="button" class="quiet small" id="cvSample" hidden>No CV with you? <b>Use a made-up one</b></button>
+      <span id="cvStatus" class="status"></span>
+      <textarea id="cv" hidden></textarea>
+      <div class="row"><button class="btn" id="checkCv" hidden>Get feedback on my CV</button></div>
+      <div id="cvFeedback" class="feedback" hidden></div>
+      <div class="stepnav"><button class="btn ghost" id="cvBack" data-step="key">← Back</button><button class="btn primary" data-step="notes">Next: About you →</button></div>
+    </div>
+
+    <div class="card" id="notesCard" hidden>
+      <h2>About you <small class="opt">Optional</small></h2>
+      <p class="sub">Anything your CV leaves out. It does not need to be neat.</p>
+      <div class="box notebox" id="notesBox">
+        <textarea id="notes" rows="7" aria-label="About you" placeholder="For example: I led a team of four volunteers last year, which is not on my CV. I get nervous when asked about my career gap. I was caring for a parent, and I want to say that simply. I want to move into project work…"></textarea>
+        <span class="hint" id="notesCount"></span>
+        <div class="recbar"><button type="button" class="rbtn cancel" aria-label="Delete this recording" title="Delete (Esc)"><svg class="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><canvas class="bars" aria-hidden="true"></canvas><span class="rtime">0:00</span></div>
+        <button type="button" class="rbtn voice" id="notesMic" aria-label="Speak instead of typing" title="Speak instead of typing"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button type="button" class="rbtn send" id="notesSend" aria-label="Finish speaking" title="Finish speaking"><svg class="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </div>
+      <p id="notesStatus" class="status" role="status"></p>
+      <div class="stepnav"><button class="btn ghost" data-step="cv">← Back</button><span class="stepend"><button class="btn" id="stepTalk">Let the app ask me</button><button class="btn primary" id="stepAsk">Start practising →</button></span></div>
+    </div>
+  </div>
+  <p class="fine">For preparation only, not for use during a real interview. <button type="button" data-tab="plans">How your CV is used</button></p>
+</section>
+
+
+<!-- TALK -->
+<section id="tab-talk" class="tab" hidden>
+  <div class="phead"><div><h1>Experience</h1><p>Answer a few questions about your CV, so your answers get better.</p></div></div>
+  <div class="card chat">
+    <div id="chatLog" class="chatlog" aria-live="polite"></div>
+    <div class="box" id="chatBox">
+      <input id="chatInput" autocomplete="off" placeholder="Type or speak your reply…">
+      <div class="recbar"><button type="button" class="rbtn cancel" aria-label="Delete this recording" title="Delete (Esc)"><svg class="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><canvas class="bars" aria-hidden="true"></canvas><span class="rtime">0:00</span></div>
+      <button type="button" class="rbtn voice" id="chatMic" aria-label="Speak your reply" title="Speak your reply"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="button" class="rbtn send" id="chatSend" aria-label="Send" title="Send"><svg class="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+    <div class="row wrapRow">
+      <button class="btn primary" id="chatStart">Start: ask me about my CV</button>
+      <button class="btn" id="chatSave">Add what I said to About you</button>
+      <button class="btn" id="notesUndo" hidden>Undo that</button>
+      <button class="btn ghost" id="chatClear">Clear chat</button>
+      <span id="chatStatus" class="status"></span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ASK -->
+<section id="tab-ask" class="tab ask" hidden>
+  <div class="phead"><div><h1>Practise</h1><p>Ask a question. Get an answer from your own CV.</p></div><button class="btn" id="askNew" hidden>New question</button></div>
+  <div id="thread" class="thread"></div>
+  <div id="askEmpty" class="starter">
+    <div class="qlist" id="starters"></div>
+    <button class="btn soft" id="suggest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8zM19 3v4M21 5h-4"/></svg>Questions for my role</button>
+    <p id="suggStatus" class="status" role="status"></p>
+  </div>
+  <div class="composer">
+    <p id="askStatus" class="status" role="status"></p>
+    <div class="box" id="askBox">
+      <textarea id="askInput" rows="1" placeholder="Type or speak a question…"></textarea>
+      <div class="recbar"><button type="button" class="rbtn cancel" aria-label="Delete this recording" title="Delete (Esc)"><svg class="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><canvas class="bars" aria-hidden="true"></canvas><span class="rtime">0:00</span></div>
+      <button type="button" class="rbtn voice" id="askMic" aria-label="Speak your question" title="Speak your question"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="button" class="rbtn send" id="askSend" aria-label="Send" title="Send"><svg class="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+    <div class="underbox">
+      <label class="switch"><input type="checkbox" id="askHide" role="switch"><i aria-hidden="true"></i><span>Let me answer first</span></label>
+      <button type="button" class="optbtn" id="optBtn" aria-expanded="false" aria-controls="optPanel"><span>Options</span><small id="optNow"></small></button>
+    </div>
+    <div class="optpanel" id="optPanel" hidden>
+      <label class="fl">Style<select id="askTone"></select></label>
+      <label class="fl">Length<select id="askLength"><option value="short">Short, about 45 seconds</option><option value="standard" selected>Standard, about 90 seconds</option><option value="long">Detailed, about 2 minutes</option></select></label>
+      <label class="fl">Who is asking?<select id="audience"><option value="panel">An interview panel</option><option value="hr">HR / recruiter</option><option value="manager">Hiring manager (technical)</option><option value="ai">An AI interviewer</option></select></label>
+      <label class="fl">Your own instruction<input id="custom" maxlength="300" placeholder="e.g. mention teamwork"></label>
+      <label class="fl">Answer quality<select id="askSpeed"><option value="best">Best quality</option><option value="fast">Faster</option></select></label>
+      <label class="fl">Hearing<select id="askVoice"><option value="accurate">Most accurate</option><option value="fast">Faster</option></select></label>
+      <label class="check"><input type="checkbox" id="askBullets"> Answer in bullet points</label>
+      <label class="btn file">Use a recording<input id="audiofile" type="file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.ogg" hidden></label>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE INTERVIEW -->
+<section id="tab-interview" class="tab" hidden>
+  <div class="phead"><div><h1>Interview</h1><p>Just talk. The app listens the whole time.</p></div></div>
+  <div class="card" id="gemCard" hidden>
+    <div id="gemOwn">
+    <h2>Connect Gemini</h2>
+    <p class="sub">Gemini is Google's AI. It is free to start. Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sign in, make a key (a private code), then paste it here. It is saved only in this browser.</p>
+    <p class="sub"><b>Before you use the free plan:</b> Google may use your CV and voice to improve its products, and people at Google may read them. Google asks you not to send private details on the free plan. Take out your address, phone number and anything you would not want seen.</p>
+    <label class="fl">Your Gemini key<input id="gemKey" type="password" autocomplete="off"></label>
+    <div class="row wrapRow"><button class="btn primary" id="gemSave">Save and test</button><button class="btn ghost" id="gemCancel" hidden>Cancel</button><span id="gemStatus" class="status" role="status"></span></div>
+    </div>
+  </div>
+  <div id="intCard">
+    <div id="intSetup">
+      <div class="seg" id="intMode" role="group" aria-label="Who asks the questions?"><button type="button" data-m="ask">I ask</button><button type="button" data-m="answer">The AI asks</button></div>
+      <p class="hint" id="intModeNote"></p>
+      <div class="intopts"><label class="fl">Length<select id="intMins"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
+      <label class="fl" id="intLenBox">Answers<select id="intLen"><option value="short">Short</option><option value="standard">Standard</option><option value="long">Detailed</option></select></label>
+      <label class="fl" id="intStyleBox">Interviewer<select id="intStyle"><option value="friendly">Friendly</option><option value="strict">Strict</option></select></label>
+      <label class="fl">When I pause<select id="intPace"><option value="quick">Reply quickly</option><option value="slow">Give me time to think</option></select></label></div>
+      <div class="row wrapRow"><button class="btn primary big" id="intStart">Start the interview</button><button class="btn ghost" id="gemChange">Change key</button></div>
+      <p class="hint">You can whisper. Say “that’s all” to get a reply at once.</p>
+    </div>
+    <div id="intLive" class="intlive" hidden>
+      <div class="inttop"><b id="intSay" role="status"></b><span id="intTime" class="rtime"></span></div>
+      <canvas class="bars" id="intBars" aria-hidden="true"></canvas>
+      <div id="intLog" class="chatlog"></div>
+      <div class="row wrapRow"><button class="btn primary" id="intDone">I have finished</button><button class="btn danger" id="intEnd">End interview</button></div>
+    </div>
+    <p id="intStatus" class="status" role="status"></p>
+  </div>
+  <div id="intFeedback" class="intfb card" hidden></div>
+  <div id="intPast" hidden><h2>Earlier interviews</h2><div id="intList" class="list"></div></div>
+</section>
+
+<!-- STUDY -->
+<section id="tab-study" class="tab" hidden>
+  <div class="phead"><div><h1>Saved</h1><p>Every question you practised.</p></div><button class="btn primary" id="goAsk">Practise a question</button></div>
+  <div class="toolbar">
+    <div class="tabs2" role="tablist"><button data-f="all" class="on">All</button><button data-f="pinned">Pinned</button></div>
+    <input id="deckSearch" class="search" type="search" placeholder="Search questions">
+    <button class="btn" id="exportDeck">Copy as text</button>
+  </div>
+  <div class="table"><div class="thead"><span>Question</span><span>Style</span><span>Date</span><span></span></div><div id="deck" class="list"></div></div>
+</section>
+
+<!-- PLANS -->
+<section id="tab-plans" class="tab" hidden>
+  <div class="phead"><div><h1>Plans</h1></div></div>
+  <div class="plans" id="planCards"></div>
+  <div class="card faq">
+    <h2>Questions</h2>
+    <details><summary>Is my CV private?</summary><p class="privFaq">It is saved only in this browser, on this device, so clearing your browser data deletes it. It is sent to the AI service (Groq) to write your answers.</p></details>
+    <details><summary>What happens when I reach the daily limit?</summary><p>You can still read and study everything you saved. Limits reset the next day.</p></details>
+    <details><summary>When can I pay for Pro?</summary><p>Paid plans open soon, with payment through Paystack (cards and bank transfer). Until then everyone uses Free.</p></details>
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="tab-account" class="tab" hidden>
+  <div class="phead"><div><h1>Account</h1><p id="acctSub"></p></div></div>
+  <div class="grid">
+    <div class="card" id="acctCard"></div>
+    <div class="card" id="usageCard"></div>
+  </div>
+</section>
+
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="interview.js"></script>
+</body>
+</html>
